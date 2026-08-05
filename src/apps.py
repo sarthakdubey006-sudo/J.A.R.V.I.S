@@ -3,18 +3,24 @@ import subprocess
 
 class AppLauncher:
 
-    @staticmethod
-    def open_chrome():
-        subprocess.Popen("start chrome", shell=True)
+    APPS = {
 
-    @staticmethod
-    def open_settings():
-        subprocess.Popen("start ms-settings:", shell=True)
+        "chrome": "start chrome",
+        "settings": "start ms-settings:",
+        "calculator": "calc",
+        "notepad": "notepad",
+        "paint": "mspaint",
 
-    @staticmethod
-    def open_calculator():
-        subprocess.Popen("calc", shell=True)
+    }
 
-    @staticmethod
-    def open_notepad():
-        subprocess.Popen("notepad", shell=True)
+    @classmethod
+    def open_app(cls, app_name):
+
+        app_name = app_name.lower().strip()
+
+        if app_name not in cls.APPS:
+            return False
+
+        subprocess.Popen(cls.APPS[app_name], shell=True)
+
+        return True
