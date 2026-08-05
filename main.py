@@ -1,9 +1,12 @@
 from src.tts import TextToSpeech
 from src.apps import AppLauncher
 from src.commands import CommandDispatcher
+from src.speech import SpeechRecognition
 
 
 def main():
+
+    speech = SpeechRecognition()
 
     tts = TextToSpeech()
 
@@ -11,7 +14,9 @@ def main():
 
     while True:
 
-        command = input("You: ")
+        input("Press ENTER to speak...")
+
+        command = speech.listen()
 
         if command.lower() == "exit":
             tts.speak("Goodbye Boss.")
