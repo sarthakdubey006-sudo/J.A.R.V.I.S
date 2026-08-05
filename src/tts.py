@@ -1,4 +1,5 @@
 import pyttsx3
+import time
 
 class TextToSpeech:
     def __init__(self):
@@ -13,6 +14,8 @@ class TextToSpeech:
         Speak the given text.
         """
         print(f"Jarvis: {text}")
+
+        time.sleep(0.4)
 
         self.engine.say(text)
         self.engine.runAndWait()
