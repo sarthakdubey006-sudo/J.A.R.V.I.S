@@ -6,10 +6,8 @@ from src.speech import SpeechRecognition
 
 def main():
 
-    speech = SpeechRecognition()
-
     tts = TextToSpeech()
-
+    speech = SpeechRecognition()
     dispatcher = CommandDispatcher()
 
     while True:
@@ -18,13 +16,14 @@ def main():
 
         command = speech.listen()
 
-        if command.lower() == "exit":
-            tts.speak("Goodbye Boss.")
-            break
+        print(f"You: {command}")
 
-        response = dispatcher.execute(command)
+        running, response = dispatcher.execute(command)
 
         tts.speak(response)
+
+        if not running:
+            break
 
 
 if __name__ == "__main__":

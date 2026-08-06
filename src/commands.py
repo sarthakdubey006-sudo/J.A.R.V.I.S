@@ -1,25 +1,45 @@
 from src.apps import AppLauncher
 from src.browser import Browser
+from src.parser import CommandParser
 
 
 class CommandDispatcher:
+
+    def __init__(self):
+
+        self.parser = CommandParser()
+
+        self.exit_commands = {
+            "quit",
+            "exit",
+            "bye",
+            "goodbye",
+            "shutdown jarvis",
+            "power off",
+            "sleep"
+        }
 
     def execute(self, command):
 
         command = command.lower().strip()
 
-        if command.startswith("open "):
+        # Exit Commands
+        if command in self.exit_commands:
+            return False, "Powering down. Goodbye, Boss."
 
-            target = command.replace("open ", "", 1)
+        # Parse the command
+        verb, target = self.parser.parse(command)
+
+        if verb:
 
             # Try opening an application
             if AppLauncher.open_app(target):
-                return f"Opening {target}"
+                return True, f"Opening {target}."
 
             # Try opening a website
             if Browser.open_website(target):
-                return f"Opening {target}"
+                return True, f"Opening {target}."
 
-            return f"I couldn't find {target}"
+            return True, f"Sorry Boss, I couldn't find {target}."
 
-        return "Sorry Boss, I don't know that command."
+        return True, "Sorry Boss, I don't understand that command."

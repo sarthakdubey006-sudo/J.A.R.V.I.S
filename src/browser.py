@@ -16,7 +16,7 @@ class Browser:
     @classmethod
     def open_website(cls, website):
 
-        website = website.lower()
+        website = website.lower().strip(" .,!?")
 
         if website not in cls.WEBSITES:
             return False
