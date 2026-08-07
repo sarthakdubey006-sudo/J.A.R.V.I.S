@@ -9,8 +9,9 @@ class Browser:
         "github": "https://github.com",
         "chatgpt": "https://chatgpt.com",
         "gmail": "https://mail.google.com",
-        "1tube": "1tube.org"
-
+        "1tube": "1tube.org",
+        "spotify": "https://open.spotify.com/",
+        "music": "https://open.spotify.com/"
     }
 
     @classmethod
