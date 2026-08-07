@@ -1,0 +1,66 @@
+import os
+
+from dotenv import load_dotenv
+from groq import Groq
+
+from src.ai.base import AIProvider
+
+load_dotenv()
+
+
+class GroqProvider(AIProvider):
+
+    name = "Groq"
+
+    def __init__(self):
+
+        api_key = os.getenv("GROQ_API_KEY")
+
+        self.client = Groq(api_key=api_key)
+
+        self.model = "llama-3.3-70b-versatile"
+
+        self.system_prompt = """
+You are J.A.R.V.I.S., a personal AI assistant inspired by Marvel.
+
+Rules:
+- Address the user as "Boss".
+- Be concise.
+- Be intelligent and helpful.
+- Never mention Groq or the model name.
+"""
+
+        self.history = [
+            {
+                "role": "system",
+                "content": self.system_prompt
+            }
+        ]
+
+    def ask(self, prompt: str) -> str:
+
+        self.history.append(
+            {
+                "role": "user",
+                "content": prompt
+            }
+        )
+
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=self.history
+        )
+
+        reply = response.choices[0].message.content
+
+        self.history.append(
+            {
+                "role": "assistant",
+                "content": reply
+            }
+        )
+
+        if len(self.history) > 21:
+            self.history = [self.history[0]] + self.history[-20:]
+
+        return reply

@@ -1,7 +1,7 @@
 from src.apps import AppLauncher
 from src.browser import Browser
 from src.parser import CommandParser
-from src.ai import AI
+from src.ai.ai_m import AI
 
 class CommandDispatcher:
 

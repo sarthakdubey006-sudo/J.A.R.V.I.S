@@ -2,11 +2,14 @@ import os
 
 from dotenv import load_dotenv
 from google import genai
+from src.ai.base import AIProvider
 
 load_dotenv()
 
 
-class AI:
+class GeminiProvider(AIProvider):
+
+    name = "Gemini"
 
     def __init__(self):
 
@@ -79,14 +82,8 @@ Rules:
 
             return reply
 
-        except Exception as e:
-
-            error = str(e)
-
-            if "RESOURCE_EXHAUSTED" in error or "429" in error:
-                return "Sorry Boss, we've hit the Gemini free-tier limit. Please try again later."
-            return "Sorry Boss, I'm unable to contact my AI systems right now."
-
+        except Exception:
+            raise
     def clear_memory(self):
 
         self.history = [
