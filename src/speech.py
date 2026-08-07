@@ -35,7 +35,7 @@ class SpeechRecognition:
         silent_count = 0
         recording_started = False
 
-        print("🎤 Listening...")
+        
 
         with sd.InputStream(
             samplerate=self.sample_rate,
@@ -61,7 +61,7 @@ class SpeechRecognition:
 
                     if not recording_started:
 
-                        print("🗣️ Recording...")
+                        
 
                         recording_started = True
 
@@ -86,7 +86,7 @@ class SpeechRecognition:
 
         self.save_audio(audio)
 
-        print("🧠 Processing...")
+        
 
         return self.transcribe("recording.wav")
 

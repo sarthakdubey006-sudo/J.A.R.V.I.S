@@ -81,7 +81,11 @@ Rules:
 
         except Exception as e:
 
-            return f"Sorry Boss, an error occurred.\n{e}"
+            error = str(e)
+
+            if "RESOURCE_EXHAUSTED" in error or "429" in error:
+                return "Sorry Boss, we've hit the Gemini free-tier limit. Please try again later."
+            return "Sorry Boss, I'm unable to contact my AI systems right now."
 
     def clear_memory(self):
 

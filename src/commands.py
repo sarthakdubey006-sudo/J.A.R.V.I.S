@@ -14,6 +14,7 @@ class CommandDispatcher:
         self.exit_commands = {
             "quit",
             "exit",
+            "exit."
             "bye",
             "goodbye",
             "shutdown jarvis",

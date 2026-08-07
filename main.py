@@ -12,13 +12,18 @@ def main():
 
     while True:
 
-        input("Press ENTER to speak...")
+        print("\n🎤 Listening...")
 
         command = speech.listen()
+        if not command:
+            continue
 
-        print(f"You: {command}")
+        print(f"\n👤 You: {command}")
+
+        print("\n🧠 Thinking...")
 
         running, response = dispatcher.execute(command)
+
 
         tts.speak(response)
 
