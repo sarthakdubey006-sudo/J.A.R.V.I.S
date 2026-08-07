@@ -1,13 +1,15 @@
 from src.apps import AppLauncher
 from src.browser import Browser
 from src.parser import CommandParser
-
+from src.ai import AI
 
 class CommandDispatcher:
 
     def __init__(self):
 
         self.parser = CommandParser()
+
+        self.ai = AI()
 
         self.exit_commands = {
             "quit",
@@ -40,6 +42,6 @@ class CommandDispatcher:
             if Browser.open_website(target):
                 return True, f"Opening {target}."
 
-            return True, f"Sorry Boss, I couldn't find {target}."
 
-        return True, "Sorry Boss, I don't understand that command."
+        response = self.ai.ask(command)
+        return True, response
