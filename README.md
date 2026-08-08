@@ -4,56 +4,103 @@
 
 A modular AI-powered desktop assistant inspired by Marvel's J.A.R.V.I.S., built completely in Python.
 
-J.A.R.V.I.S. can listen to voice commands, understand natural language, launch desktop applications, open websites, answer questions using Google's Gemini AI, and respond using speech.
+J.A.R.V.I.S. can listen to voice commands, understand natural language, launch desktop applications, open websites, control the operating system, create files and folders, detect a wake word, answer questions using multiple AI providers, and respond using speech.
 
 ---
 
 ## ✨ Features
 
 ### 🎤 Voice Recognition
+
 - Faster-Whisper Speech-to-Text
 - Automatic silence detection
 - Continuous listening (no Enter key required)
+- Wake word detection using openWakeWord
+- "Hey Jarvis" wake word
 
 ### 🧠 Natural Language Understanding
+
 - Simple command parser
 - Understands natural language commands
 - AI fallback for unknown commands
+- Command dispatcher for deterministic actions
 
 ### 💻 Desktop Automation
+
 - Launch installed desktop applications
 - Open websites directly in the browser
+- Control system volume
+- Control screen brightness
+- Check battery status
+- Lock the computer
+- Open Task Manager
+- Open Windows Settings
+- Minimize and maximize windows
+- Close active windows with confirmation
+- Take screenshots
+
+### 📁 File Management
+
+- Create files
+- Create folders
+- Support for custom paths
+- Protected system paths
+- Prevent overwriting existing files and folders
 
 ### 🤖 AI Assistant
-- Powered by Google Gemini API
+
+- Multiple AI providers
+- Google Gemini
+- Groq
+- OpenRouter
+- Provider failover
 - Conversation memory
 - Custom J.A.R.V.I.S. personality
 - Intelligent responses
 
 ### 🔊 Text-to-Speech
+
 - Speaks every response naturally
 
 ---
 
 # 🏗️ Project Structure
 
-```
-J.A.R.V.I.S/
-│
-├── src/
-│   ├── ai.py
-│   ├── apps.py
-│   ├── browser.py
-│   ├── commands.py
-│   ├── parser.py
-│   ├── speech.py
-│   ├── tts.py
-│   └── __init__.py
-│
-├── main.py
-├── requirements.txt
-└── .env
-```
+    J.A.R.V.I.S/
+    │
+    ├── src/
+    │   ├── ai/
+    │   │   ├── ai_m.py
+    │   │   ├── base.py
+    │   │   ├── gemini.py
+    │   │   ├── groq.py
+    │   │   ├── openrouter.py
+    │   │   └── __init__.py
+    │   │
+    │   ├── files/
+    │   │   ├── manager.py
+    │   │   ├── validator.py
+    │   │   └── __init__.py
+    │   │
+    │   ├── os/
+    │   │   ├── system.py
+    │   │   └── __init__.py
+    │   │
+    │   ├── wakeword/
+    │   │   ├── detector.py
+    │   │   └── __init__.py
+    │   │
+    │   ├── apps.py
+    │   ├── browser.py
+    │   ├── commands.py
+    │   ├── parser.py
+    │   ├── speech.py
+    │   ├── tts.py
+    │   └── __init__.py
+    │
+    ├── main.py
+    ├── requirements.txt
+    └── .env
 
 ---
 
@@ -61,9 +108,16 @@ J.A.R.V.I.S/
 
 - Python 3.12
 - Faster Whisper
+- openWakeWord
 - Google Gemini API
+- Groq API
+- OpenRouter API
 - SoundDevice
-- SciPy
+- Pycaw
+- Screen Brightness Control
+- PyWin32
+- Pillow
+- Psutil
 - NumPy
 - python-dotenv
 
@@ -73,80 +127,69 @@ J.A.R.V.I.S/
 
 ## Clone the repository
 
-```bash
-git clone https://github.com/sarthakdubey006-sudo/J.A.R.V.I.S.git
+    git clone https://github.com/sarthakdubey006-sudo/J.A.R.V.I.S.git
 
-cd J.A.R.V.I.S
-```
+    cd J.A.R.V.I.S
 
 ---
 
 ## Create a virtual environment
 
-```bash
-python -m venv .venv
-```
+    python -m venv .venv
 
 Activate it
 
 ### Windows
 
-```bash
-.venv\Scripts\activate
-```
+    .venv\Scripts\activate
 
 ---
 
 ## Install dependencies
 
-```bash
-pip install -r requirements.txt
-```
+    pip install -r requirements.txt
 
 ---
 
 ## Create a `.env` file
 
-```env
-GEMINI_API_KEY=YOUR_API_KEY
-```
+    GEMINI_API_KEY=YOUR_API_KEY
+    GROQ_API_KEY=YOUR_API_KEY
+    OPENROUTER_API_KEY=YOUR_API_KEY
 
-Get a free API key from:
-
-https://aistudio.google.com/
+Get your API keys from the respective AI providers.
 
 ---
 
 ## Run
 
-```bash
-python main.py
-```
+    python main.py
 
 ---
 
 # 🧠 How It Works
 
-```
-User
-   │
-   ▼
-Speech Recognition
-   │
-   ▼
-Natural Language Parser
-   │
-   ▼
-Command Dispatcher
- ┌───────────────┐
- │               │
- ▼               ▼
-Local Commands   Gemini AI
- │               │
- └───────┬───────┘
-         ▼
-Text To Speech
-```
+    User
+       │
+       ▼
+    Wake Word Detection
+       │
+       ▼
+    Speech Recognition
+       │
+       ▼
+    Natural Language Parser
+       │
+       ▼
+    Command Dispatcher
+     ┌───────────────┬───────────────┐
+     │               │               │
+     ▼               ▼               ▼
+    Local Commands  File / OS       AI Providers
+     │               │               │
+     └───────────────┴───────┬───────┘
+                             ▼
+                      Text To Speech
 
 ---
 
@@ -154,13 +197,26 @@ Text To Speech
 
 - Open desktop applications
 - Open websites
+- Control system volume
+- Control screen brightness
+- Check battery status
+- Lock the computer
+- Open Task Manager
+- Open Windows Settings
+- Minimize and maximize windows
+- Close active windows with confirmation
+- Take screenshots
+- Create files
+- Create folders
+- Protect sensitive system paths
+- Detect "Hey Jarvis"
 - Answer general questions
 - Maintain conversation context
+- Use multiple AI providers with failover
 - Speak responses
 - Continuous voice interaction
 
 ---
-
 
 # 🤝 Contributing
 
@@ -180,10 +236,8 @@ This project is licensed under the MIT License.
 
 **Sarthak Dubey**
 
-GitHub:
-https://github.com/sarthakdubey006-sudo
+GitHub: [https://github.com/sarthakdubey006-sudo](https://github.com/sarthakdubey006-sudo)
 
 ---
 
-> "Sometimes you gotta run before you can walk."
-> — Tony Stark
+> "Sometimes you gotta run before you can walk." — Tony Stark
