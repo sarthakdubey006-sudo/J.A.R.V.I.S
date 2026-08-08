@@ -2,6 +2,7 @@ from src.tts import TextToSpeech
 from src.apps import AppLauncher
 from src.commands import CommandDispatcher
 from src.speech import SpeechRecognition
+from src.wakeword import WakeWordDetector
 
 
 def main():
@@ -9,8 +10,14 @@ def main():
     tts = TextToSpeech()
     speech = SpeechRecognition()
     dispatcher = CommandDispatcher()
+    wakeword = WakeWordDetector()
+
+    print('\n🟢 J.A.R.V.I.S. is ready.')
+    print('🎙️ Say "Hey Jarvis" to wake me.')
 
     while True:
+
+        wakeword.listen()
 
         print("\n🎤 Listening...")
 

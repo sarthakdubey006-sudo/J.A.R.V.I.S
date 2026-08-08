@@ -1,7 +1,6 @@
-from src.files import FileManager
+from src.wakeword import WakeWordDetector
 
-print(
-    FileManager.create_folder(
-        r"C:\Windows\JARVIS-Test"
-    )
-)
+
+detector = WakeWordDetector()
+
+detector.listen()
