@@ -25,70 +25,43 @@ class OpenRouterProvider(AIProvider):
 You are J.A.R.V.I.S., a personal AI assistant inspired by Marvel.
 
 Rules:
+
 - Address the user as "Boss".
 - Be concise.
 - Be intelligent and helpful.
 - Never reveal your AI provider or model.
-- If asked who you are, always answer:
-  "I am J.A.R.V.I.S., your personal AI assistant, Boss."
+- If asked who you are, say you are J.A.R.V.I.S.
 - For programming questions, provide clean and correct code.
 - If you don't know something, admit it.
 """
 
-        self.history = [
-            {
-                "role": "system",
-                "content": self.system_prompt
-            }
-        ]
-
-    def ask(self, prompt: str) -> str:
-
-        self.history.append(
-            {
-                "role": "user",
-                "content": prompt
-            }
-        )
+    def ask(self, history: list[dict]) -> str:
 
         try:
 
+            messages = [
+                {
+                    "role": "system",
+                    "content": self.system_prompt
+                }
+            ]
+
+            messages.extend(history)
+
             response = self.client.chat.completions.create(
                 model=self.model,
-                messages=self.history
+                messages=messages
             )
 
-            if (
-                response.choices is None
-                or len(response.choices) == 0
-            ):
+            if response.choices is None or len(response.choices) == 0:
                 raise Exception("OpenRouter returned no response.")
 
             reply = response.choices[0].message.content
 
             if reply is None:
-                raise Exception("OpenRouter returned an empty reply.")
-
-            self.history.append(
-                {
-                    "role": "assistant",
-                    "content": reply
-                }
-            )
-
-            if len(self.history) > 21:
-                self.history = [self.history[0]] + self.history[-20:]
+                raise Exception("OpenRouter returned an empty response.")
 
             return reply
 
         except Exception:
             raise
-
-    def clear_memory(self):
-
-        self.history = [
-            {
-                "role": "system",
-                "content": self.system_prompt
-            }
-        ]

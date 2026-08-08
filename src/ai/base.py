@@ -3,6 +3,8 @@ from abc import ABC, abstractmethod
 
 class AIProvider(ABC):
 
+    name = "Unknown"
+
     @abstractmethod
-    def ask(self, prompt: str) -> str:
+    def ask(self, history: list[dict]) -> str:
         pass

@@ -23,6 +23,7 @@ class GeminiProvider(AIProvider):
 You are J.A.R.V.I.S., a personal AI assistant inspired by Marvel.
 
 Rules:
+
 - Address the user as "Boss".
 - Be concise.
 - Be intelligent and helpful.
@@ -32,28 +33,22 @@ Rules:
 - If you don't know something, admit it.
 """
 
-        self.history = [
-            {
-                "role": "user",
-                "parts": [
-                    {
-                        "text": self.system_prompt
-                    }
-                ]
-            }
-        ]
-
-    def ask(self, prompt: str) -> str:
+    def ask(self, history: list[dict]) -> str:
 
         try:
 
-            # Add the user's message
-            self.history.append(
+            gemini_history = []
+
+            for message in history:
+                role = message["role"]
+                if role == "assistant":
+                    role = "model"
+                gemini_history.append(
                 {
-                    "role": "user",
+                    "role": role,
                     "parts": [
                         {
-                            "text": prompt
+                            "text": message["content"]
                         }
                     ]
                 }
@@ -61,38 +56,15 @@ Rules:
 
             response = self.client.models.generate_content(
                 model=self.model,
-                contents=self.history
+                contents=gemini_history
             )
 
             reply = response.text
 
-            # Store Jarvis's reply
-            self.history.append(
-                {
-                    "role": "model",
-                    "parts": [
-                        {
-                            "text": reply
-                        }
-                    ]
-                }
-            )
-            if len(self.history) > 21:
-                self.history = [self.history[0]] + self.history[-20:]
+            if reply is None:
+                raise Exception("Gemini returned an empty response.")
 
             return reply
 
         except Exception:
             raise
-    def clear_memory(self):
-
-        self.history = [
-            {
-                "role": "user",
-                "parts": [
-                    {
-                        "text": self.system_prompt
-                    }
-                ]
-            }
-        ]

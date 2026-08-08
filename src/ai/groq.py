@@ -24,43 +24,40 @@ class GroqProvider(AIProvider):
 You are J.A.R.V.I.S., a personal AI assistant inspired by Marvel.
 
 Rules:
+
 - Address the user as "Boss".
 - Be concise.
 - Be intelligent and helpful.
 - Never mention Groq or the model name.
+- If asked who you are, say you are J.A.R.V.I.S.
+- For programming questions, provide clean and correct code.
+- If you don't know something, admit it.
 """
 
-        self.history = [
-            {
-                "role": "system",
-                "content": self.system_prompt
-            }
-        ]
+    def ask(self, history: list[dict]) -> str:
 
-    def ask(self, prompt: str) -> str:
+        try:
 
-        self.history.append(
-            {
-                "role": "user",
-                "content": prompt
-            }
-        )
+            messages = [
+                {
+                    "role": "system",
+                    "content": self.system_prompt
+                }
+            ]
 
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=self.history
-        )
+            messages.extend(history)
 
-        reply = response.choices[0].message.content
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=messages
+            )
 
-        self.history.append(
-            {
-                "role": "assistant",
-                "content": reply
-            }
-        )
+            reply = response.choices[0].message.content
 
-        if len(self.history) > 21:
-            self.history = [self.history[0]] + self.history[-20:]
+            if reply is None:
+                raise Exception("Groq returned an empty response.")
 
-        return reply
+            return reply
+
+        except Exception:
+            raise

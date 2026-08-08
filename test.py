@@ -1,5 +1,6 @@
-from src.ai.openrouter import OpenRouterProvider
+from src.ai import AI
 
-ai = OpenRouterProvider()
+ai = AI()
 
-print(ai.ask("Who are you?"))
+print(ai.ask("My name is Sarthak."))
+print(ai.ask("What is my name?"))
