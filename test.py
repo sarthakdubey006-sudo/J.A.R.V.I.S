@@ -1,7 +1,7 @@
-from src.commands import CommandDispatcher
+from src.files import FileManager
 
-dispatcher = CommandDispatcher()
-
-print(dispatcher.execute("close window"))
-
-print(dispatcher.execute("yes"))
+print(
+    FileManager.create_folder(
+        r"C:\Windows\JARVIS-Test"
+    )
+)
