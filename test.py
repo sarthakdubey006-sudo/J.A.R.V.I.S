@@ -1,6 +1,7 @@
-from src.ai import AI
+from src.commands import CommandDispatcher
 
-ai = AI()
+dispatcher = CommandDispatcher()
 
-print(ai.ask("My name is Sarthak."))
-print(ai.ask("What is my name?"))
+print(dispatcher.execute("close window"))
+
+print(dispatcher.execute("yes"))

@@ -28,3 +28,6 @@ dist/
 
 # Whisper models (if downloaded locally)
 models/
+
+#test
+test.py
