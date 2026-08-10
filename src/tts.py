@@ -1,9 +1,34 @@
+
 import os
 import threading
+import warnings
 
 import numpy as np
 import sounddevice as sd
 from kokoro import KPipeline
+
+
+# ---------------------------------
+# Clean up known non-critical warnings
+# ---------------------------------
+
+warnings.filterwarnings(
+    "ignore",
+    message=r"dropout option adds dropout after all but last recurrent layer.*"
+)
+
+warnings.filterwarnings(
+    "ignore",
+    message=r".*torch\.nn\.utils\.weight_norm.*deprecated.*"
+)
+
+warnings.filterwarnings(
+    "ignore",
+    message=r".*weight_norm is deprecated.*"
+)
+
+# Hugging Face Windows symlink warning
+os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 
 
 class TextToSpeech:
@@ -43,7 +68,10 @@ class TextToSpeech:
 
         print("Loading Kokoro...")
 
-        self.pipeline = KPipeline(lang_code="b")
+        self.pipeline = KPipeline(
+            lang_code="b",
+            repo_id="hexgrad/Kokoro-82M"
+        )
 
         self.voice = "bm_george"
         self.sample_rate = 24000
