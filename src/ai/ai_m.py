@@ -25,11 +25,24 @@ class AI:
         self.history.append(
             {
                 "role": "user",
-                "content": prompt
+                "content": memory_prompt
             }
         )
         memory_results = self.memory.search(prompt)
-        print("MEMORY RESULTS:", memory_results)
+
+        if memory_results:
+            memory_context = "\n".join(
+                f"{memory[1]}"
+                for memory in memory_results
+            )
+
+            memory_prompt = (
+                "Relevant information remembered about the user:\n"
+                f"{memory_context}\n\n"
+                f"Current user request: {prompt}"
+            )
+        else:
+            memory_prompt = prompt
 
         for provider in self.providers:
 
