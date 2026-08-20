@@ -1,5 +1,6 @@
 import numpy as np
 import sounddevice as sd
+import msvcrt
 
 from openwakeword.model import Model
 
@@ -28,6 +29,14 @@ class WakeWordDetector:
         ) as stream:
 
             while True:
+
+                if msvcrt.kbhit():
+                    key = msvcrt.getwch()
+
+                    if key == "\r":
+                        print("⌨️ Enter pressed!")
+                        return True
+                
 
                 audio, _ = stream.read(self.chunk_size)
 

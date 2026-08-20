@@ -1,6 +1,7 @@
 from src.ai.gemini import GeminiProvider
 from src.ai.groq import GroqProvider
 from src.ai.openrouter import OpenRouterProvider
+from src.memory import Memory
 
 
 class AI:
@@ -17,6 +18,8 @@ class AI:
 
         self.max_history = 20
 
+        self.memory = Memory()
+
     def ask(self, prompt: str) -> str:
 
         self.history.append(
@@ -25,6 +28,8 @@ class AI:
                 "content": prompt
             }
         )
+        memory_results = self.memory.search(prompt)
+        print("MEMORY RESULTS:", memory_results)
 
         for provider in self.providers:
 
