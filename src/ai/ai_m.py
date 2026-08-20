@@ -22,12 +22,7 @@ class AI:
 
     def ask(self, prompt: str) -> str:
 
-        self.history.append(
-            {
-                "role": "user",
-                "content": memory_prompt
-            }
-        )
+        
         memory_results = self.memory.search(prompt)
 
         if memory_results:
@@ -43,6 +38,13 @@ class AI:
             )
         else:
             memory_prompt = prompt
+
+        self.history.append(
+                    {
+                        "role": "user",
+                        "content": memory_prompt
+                    }
+                )
 
         for provider in self.providers:
 
